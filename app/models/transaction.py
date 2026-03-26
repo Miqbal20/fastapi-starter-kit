@@ -1,13 +1,14 @@
 from app.models import Base
-import sqlalchemy as sq
-
+from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import Integer, DateTime, func
+import datetime
 
 class Transaction(Base):
     __tablename__ = 'transaction'
 
-    id = sq.Column('id', sq.Integer, primary_key=True)
-    user_id = sq.Column('user_id', sq.Integer)
-    created_at = sq.Column('created_at', sq.DateTime)
-    modified_at = sq.Column('modified_at', sq.DateTime)
-    status = sq.Column('status', sq.Integer)
-    total = sq.Column('total', sq.Integer)
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    user_id: Mapped[int] = mapped_column(Integer, index=True)
+    status: Mapped[int | None] = mapped_column(Integer, default=1)  # e.g., 1=pending, 2=completed
+    total: Mapped[int | None] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime.datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    modified_at: Mapped[datetime.datetime | None] = mapped_column(DateTime(timezone=True), onupdate=func.now())

@@ -1,8 +1,6 @@
 from fastapi import APIRouter
-from app.api.transactions.create_transaction import create_transaction, CreateTranscationResponseModel
+from app.api.v1 import api_router
 
-api_router = APIRouter(prefix='/api')
-
-api_router.add_api_route('/v1/transactions', create_transaction, methods=['POST'],
-                         tags=['Transaction'], response_model=CreateTranscationResponseModel)
-
+# The main router that gathers everything
+router = APIRouter()
+router.include_router(api_router, prefix="/v1")

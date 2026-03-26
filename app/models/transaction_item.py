@@ -1,18 +1,18 @@
 from app.models import Base
-import sqlalchemy as sq
-
+from sqlalchemy.orm import Mapped, mapped_column
+from sqlalchemy import String, Integer, DateTime, func
+import datetime
 
 class TransactionItem(Base):
     __tablename__ = 'transaction_item'
 
-    id = sq.Column('id', sq.Integer, primary_key=True)
-    user_id = sq.Column('user_id', sq.Integer)
-    transaction_id = sq.Column('transaction_id', sq.Integer)
-    created_at = sq.Column('created_at', sq.DateTime)
-    modified_at = sq.Column('modified_at', sq.DateTime)
-    product_id = sq.Column('product_id', sq.Integer)
-    product_name = sq.Column('product_name', sq.String)
-    price = sq.Column('price', sq.Integer)
-    qty = sq.Column('qty', sq.Integer)
-    total = sq.Column('total', sq.Integer)
-
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, index=True)
+    user_id: Mapped[int] = mapped_column(Integer, index=True)
+    transaction_id: Mapped[int] = mapped_column(Integer, index=True)
+    product_id: Mapped[int] = mapped_column(Integer, index=True)
+    product_name: Mapped[str | None] = mapped_column(String)
+    price: Mapped[int] = mapped_column(Integer, default=0)
+    qty: Mapped[int] = mapped_column(Integer, default=1)
+    total: Mapped[int] = mapped_column(Integer, default=0)
+    created_at: Mapped[datetime.datetime] = mapped_column(DateTime(timezone=True), server_default=func.now())
+    modified_at: Mapped[datetime.datetime | None] = mapped_column(DateTime(timezone=True), onupdate=func.now())
