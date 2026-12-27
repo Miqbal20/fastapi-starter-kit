@@ -6,8 +6,6 @@
 # Python
 __pycache__/
 *.py[cod]
-*.pyo
-*.pyd
 *.so
 *.egg
 *.egg-info/
@@ -20,16 +18,10 @@ build/
 venv/
 env/
 
-# Poetry
-poetry.lock
-
 # Database files
 *.db
 *.sqlite
 *.sqlite3
-
-# Alembic
-alembic/versions/*.pyc
 
 # IDE
 .vscode/
@@ -45,7 +37,14 @@ Thumbs.db
 *.log
 logs/
 
-# Testing
+# Testing and tool caches
 .pytest_cache/
+.mypy_cache/
+.ruff_cache/
 .coverage
+.coverage.*
+coverage.xml
 htmlcov/
+
+# Generated knowledge graph
+graphify-out/
